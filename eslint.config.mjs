@@ -16,20 +16,6 @@ const eslintConfig = [
       '@next/next/no-img-element': 'off',
     },
   },
-  {
-    files: ['tests/**/*.{js,jsx}', 'jest.setup.js'],
-    languageOptions: {
-      globals: {
-        describe: 'readonly',
-        it: 'readonly',
-        test: 'readonly',
-        expect: 'readonly',
-        beforeEach: 'readonly',
-        afterEach: 'readonly',
-        jest: 'readonly',
-      },
-    },
-  },
 ];
 
 export default eslintConfig;

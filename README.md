@@ -1,126 +1,159 @@
-# Sprint 11 – The Professional Standard
-### Unit & Component Testing with Jest and React Testing Library
+# Cine-Stream — Redux State Architecture
 
-Sprint 11 focuses on Quality Assurance (QA) automation by introducing Jest and React Testing Library into the existing Cine-Stream Next.js application.
+A movie discovery application built with Next.js 15 and Redux Toolkit, featuring centralized state management, global filters, persistent favorites, and a global theme manager.
 
-The objective is to verify component rendering, user interactions, Redux integration, and asynchronous application behavior through automated tests.
+## Features
+
+### Movie Discovery
+- Search movies using the OMDb API.
+- Debounced search with a 500ms delay.
+- Infinite scrolling using Intersection Observer.
+- Dynamic movie detail pages.
+- Movie information including plot, genre, director, and actors.
+
+### Redux Toolkit State Management
+Three centralized Redux slices:
+
+- **Favorites:** Add, remove, clear, and manage favorite movies.
+- **Filters:** Manage global search, category, and price range filters.
+- **Theme:** Switch between light and dark modes.
+
+### Favorites Persistence
+- Favorites saved in LocalStorage.
+- State hydration on application startup.
+- Cross-tab synchronization.
+- SSR-safe implementation.
+
+### Global Filtering
+- Category-based filtering.
+- Minimum and maximum price range.
+- Active filter indicators.
+- Reset filters functionality.
+- Responsive filter sidebar.
+
+### Theme Manager
+- Global light/dark theme toggle.
+- Redux-controlled theme state.
+- LocalStorage persistence.
+- CSS variables for consistent styling.
+
+### Performance Optimization
+- `useMemo` for derived calculations.
+- `useCallback` for stable event handlers.
+- `React.memo` for selected components.
+- Memoized favorite ID lookups.
 
 ## Tech Stack
 
-- Next.js 15
+- Next.js 15 (App Router)
 - React
 - JavaScript
 - Redux Toolkit
-- Jest
-- React Testing Library
-- @testing-library/user-event
-- @testing-library/jest-dom
-- jest-environment-jsdom
+- React Redux
 - OMDb API
+- CSS
+- LocalStorage
+- Node.js Testing
 
-## Features & Implementation
-
-### Phase 1 – Environment Configuration & Unit Testing
-- Configured Jest using `next/jest`.
-- Configured jsdom as the browser testing environment.
-- Integrated React Testing Library and jest-dom.
-- Created component test suites for MovieCard, Navbar, and Search & Filters.
-- Verified component rendering, props, movie information, and navigation elements.
-
-### Phase 2 – Interaction & Event Testing
-- Tested search input interactions using userEvent.
-- Tested favorite functionality using a real Redux store.
-- Verified Redux state updates after user interactions.
-- Tested theme switching between light and dark modes.
-- Tested category filtering and reset functionality.
-- Verified favorite button behavior in movie details.
-
-### Phase 3 – API Mocking & Coverage
-- Mocked network requests to avoid dependency on the live OMDb API during tests.
-- Tested asynchronous loading, successful responses, and API error handling.
-- Generated Jest coverage reports.
-- Evaluated coverage against the required 70% target.
-
-## Testing Commands
-
-Run all tests:
-
-```bash
-npm test
-```
-
-Run tests with coverage:
-
-```bash
-npm test -- --coverage
-```
-
-Run lint:
-
-```bash
-npm run lint
-```
-
-Build production application:
-
-```bash
-npm run build
-```
-
-## Project Structure
+## Redux Architecture
 
 ```text
-Sprint-11/
-├── src/
-│   ├── app/
-│   └── components/
-├── tests/
-│   ├── MovieCard.test.jsx
-│   ├── Navbar.test.jsx
-│   └── SearchAndFilters.test.jsx
-├── jest.config.js
-├── jest.setup.js
-├── package.json
-├── README.md
-└── Prompts.md
+Redux Store
+│
+├── favoritesSlice
+│   ├── toggleFavorite
+│   ├── clearFavorites
+│   └── hydrateFavorites
+│
+├── filtersSlice
+│   ├── setSearchQuery
+│   ├── setCategory
+│   ├── setPriceRange
+│   └── resetFilters
+│
+└── themeSlice
+    ├── setTheme
+    ├── toggleTheme
+    └── hydrateTheme
 ```
 
-*The structure above highlights the main testing-related files; additional application files may exist.*
+Components dispatch actions to update the store and use Redux selectors to access the latest state.
 
-## Running Locally
+## API Configuration
 
-1. Clone the repository.
-2. Install dependencies:
+This project uses the OMDb API for movie data.
 
-```bash
-npm install
-```
-
-3. Create `.env.local` and configure the required OMDb environment variables:
+Create a `.env.local` file in the project root:
 
 ```env
 NEXT_PUBLIC_OMDB_API_KEY=your_api_key
 NEXT_PUBLIC_OMDB_BASE_URL=https://www.omdbapi.com
 ```
 
-4. Start the development server:
+Get an API key from the OMDb website.
+
+Never commit your actual API key to GitHub.
+
+## Installation
 
 ```bash
+npm install
 npm run dev
 ```
 
-5. Open `http://localhost:3000`.
+Open `http://localhost:3000` in your browser.
 
-## Learning Outcomes
+## Testing
 
-- Understanding automated testing in React and Next.js.
-- Configuring Jest and jsdom.
-- Writing unit and component tests.
-- Simulating user interactions.
-- Testing Redux-connected components.
-- Mocking asynchronous API requests.
-- Understanding test coverage and regression prevention.
+Run unit tests:
 
-## Objective
+```bash
+npm test
+```
 
-Build confidence in application reliability by validating UI components, application state, and user interactions through automated testing.
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+## Verification
+
+- Unit Tests: 11/11 Passed
+- ESLint: 0 warnings, 0 errors
+- Production Build: Successful
+- Next.js: 15.5.29
+
+## Redux DevTools
+
+Redux DevTools can be used during development to inspect state changes across the Favorites, Filters, and Theme slices.
+
+## Project Structure
+
+```text
+Sprint-10/
+├── app/
+├── components/
+├── lib/
+├── store/
+│   ├── store.js
+│   ├── StoreProvider.jsx
+│   ├── favoritesSlice.js
+│   ├── filtersSlice.js
+│   └── themeSlice.js
+├── tests/
+├── public/
+├── README.md
+├── Prompts.md
+└── package.json
+```
+
+## Project Objective
+
+The objective of Sprint 10 was to implement advanced frontend state architecture using Redux Toolkit, build globally connected filters, improve component performance, and introduce persistent global theme management.

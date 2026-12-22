@@ -1,5 +1,5 @@
 {
-  "name": "cine-stream-sprint11",
+  "name": "cine-stream-sprint10",
   "private": true,
   "version": "1.0.0",
   "scripts": {
@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest",
-    "test:node": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.6.1",
@@ -18,12 +17,7 @@
     "react-redux": "^9.2.0"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^14.6.1",
     "eslint": "^9.19.0",
-    "eslint-config-next": "^15.2.4",
-    "jest": "^29.7.0",
-    "jest-environment-jsdom": "^29.7.0"
+    "eslint-config-next": "^15.2.4"
   }
 }
